@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Lotes - Cuevita</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="logo">🍺 Cuevita - Control de Calidad</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="registro.html" class="active">Registro</a></li>
+      <li><a href="reportes.html">Reportes</a></li>
+      <li><a href="documentacion.html">Documentación</a></li>
+    </ul>
+  </nav>
+
+  <section class="container">
+    <div class="form-card">
+      <h2>Registro de Nuevo Lote</h2>
+
+      <form id="formRegistro">
+        <div class="form-group">
+          <label for="lote">Código del Lote:</label>
+          <input type="text" id="lote" required>
+        </div>
+
+        <div class="form-group">
+          <label for="fecha">Fecha de Producción:</label>
+          <input type="date" id="fecha" required>
+        </div>
+
+        <div class="form-group">
+          <label for="alcohol">% de Alcohol:</label>
+          <input type="number" id="alcohol" step="0.01" min="0" required>
+        </div>
+
+        <div class="form-group">
+          <label for="operador">Operador Responsable:</label>
+          <input type="text" id="operador" required>
+        </div>
+
+        <div class="form-group">
+          <label for="observaciones">Observaciones:</label>
+          <textarea id="observaciones" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="submit-button">Registrar Lote</button>
+      </form>
+    </div>
+  </section>
+
+  <script src="registro.js"></script>
+</body>
+</html>

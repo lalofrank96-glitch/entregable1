@@ -1,0 +1,472 @@
+/* ============================================== */
+/* 0. VARIABLES Y CONFIGURACIÓN BASE */
+/* ============================================== */
+:root {
+    /* Colores Primarios y Fondo */
+    --primary-color: #004c99;       /* Azul Corporativo */
+    --secondary-color: #007bff;     /* Azul de Acuento */
+    --background-color: #f4f7f9;    /* Fondo de la página */
+    --card-background: #ffffff;     /* Fondo de las tarjetas */
+    --text-color: #333;
+    --light-text: #6c757d;
+
+    /* Colores de Semáforo */
+    --color-green: #28a745;         /* Éxito / Conforme */
+    --color-yellow: #ffc107;        /* Advertencia / Alerta */
+    --color-red: #dc3545;           /* Peligro / No Conforme */
+    --color-light-red: #fddddd;     /* Fondo de alerta roja */
+}
+
+/* Reset Básico y Estilos Generales */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1300px; /* Un poco más ancho */
+    margin: 20px auto;
+    padding: 0 25px;
+}
+
+h1 {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--secondary-color);
+    padding-bottom: 10px;
+    margin-top: 0;
+    font-weight: 600;
+}
+
+h2 {
+    color: var(--secondary-color);
+    margin-top: 35px;
+    margin-bottom: 20px;
+}
+
+section {
+    margin-bottom: 40px;
+}
+
+/* Estilos de Texto Semáforo */
+.text-green { color: var(--color-green); font-weight: bold; }
+.text-yellow { color: var(--color-yellow); font-weight: bold; }
+.text-red { color: var(--color-red); font-weight: bold; }
+
+/* ============================================== */
+/* 1. NAVEGACIÓN (NAVBAR) */
+/* ============================================== */
+#navbar {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.3em;
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    transition: background-color 0.3s, border-bottom 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-bottom: 3px solid white;
+}
+
+/* ============================================== */
+/* 2. INDICADORES DE DESEMPEÑO (KPIs) */
+/* ============================================== */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Columnas un poco más grandes */
+    gap: 25px;
+}
+
+.kpi-card {
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    border-left: 6px solid #ccc; /* Borde dinámico */
+    transition: all 0.3s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.kpi-card h3 {
+    margin-top: 0;
+    font-size: 1.2em;
+    color: var(--light-text);
+}
+
+.big-number {
+    font-size: 3.0em; /* Más grandes */
+    font-weight: 700;
+    margin: 10px 0;
+    line-height: 1;
+}
+
+.meta-info {
+    font-size: 0.95em;
+    color: #888;
+}
+
+/* Modificadores de Semáforo para Tarjetas */
+.kpi-card.status-green { border-color: var(--color-green); }
+.kpi-card.status-yellow { border-color: var(--color-yellow); }
+.kpi-card.status-red { border-color: var(--color-red); }
+
+/* Asignar clases de estado en el HTML a las tarjetas para que funcionen los bordes */
+#kpi-conformidad { border-color: var(--color-green); }
+#kpi-costo { border-color: var(--color-green); }
+#kpi-satisfaccion { border-color: var(--color-yellow); }
+#kpi-reproceso { border-color: var(--color-red); }
+
+
+/* ============================================== */
+/* 3. MONITOREO DE PROCESOS (SPC) */
+/* ============================================== */
+.spc-monitoring {
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    margin-top: 40px;
+}
+
+.chart-container {
+    margin-bottom: 30px;
+    height: 450px; 
+    border: 1px solid #eee;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.spc-metrics {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    margin-top: 30px;
+    padding: 20px 0;
+}
+
+.metric-box {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    flex: 1;
+    min-width: 150px;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.05);
+}
+
+#cpk-alert {
+    border: 3px solid var(--color-red);
+    background-color: var(--color-light-red);
+}
+
+.metric-label {
+    display: block;
+    font-size: 1.1em;
+    color: var(--light-text);
+    margin-bottom: 5px;
+}
+
+.metric-value {
+    font-size: 2.2em;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.alert-message {
+    color: var(--color-red);
+    font-size: 0.9em;
+    margin: 8px 0 0 0;
+    font-weight: bold;
+    border-top: 1px solid rgba(220, 53, 69, 0.2);
+    padding-top: 5px;
+}
+
+
+/* ============================================== */
+/* 4. GESTIÓN DOCUMENTAL Y MEJORA */
+/* ============================================== */
+.grid-2-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 25px;
+}
+
+.management-card {
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.management-card h3 {
+    color: var(--secondary-color);
+    border-bottom: 2px dashed #eee;
+    padding-bottom: 10px;
+    font-size: 1.3em;
+}
+
+/* ============================================== */
+/* 5. RESPONSIVIDAD (Media Queries) */
+/* ============================================== */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 15px;
+    }
+    .kpi-grid, .grid-2-cols {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    #navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .nav-links {
+        margin-top: 15px;
+        flex-wrap: wrap;
+    }
+    .nav-links li {
+        margin-left: 0;
+        margin-right: 15px;
+        margin-bottom: 10px;
+    }
+    .spc-metrics {
+        flex-direction: column;
+    }
+    .kpi-grid, .grid-2-cols {
+        gap: 15px;
+    }
+}
+/* ============================================== */
+/* 5. ESTILOS PARA FORMULARIOS (REGISTRO.HTML) */
+/* ============================================== */
+
+/* Contenedor principal del formulario */
+.form-card {
+    background-color: var(--card-background);
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    max-width: 800px; /* Limitar el ancho para mejor lectura */
+    margin: 30px auto;
+}
+
+.form-card h2 {
+    color: var(--primary-color);
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+/* Agrupación de Campos */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-color);
+    font-size: 1.05em;
+}
+
+/* Estilo para inputs (texto, número, fecha) y select */
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="date"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em;
+    box-sizing: border-box; /* Asegura que el padding no afecte el width total */
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+    outline: none;
+}
+
+.form-group textarea {
+    resize: vertical; /* Permite al usuario redimensionar verticalmente */
+}
+
+/* Estilo para el botón de envío */
+.submit-button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background-color: var(--color-green);
+    color: white;
+    font-size: 1.2em;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.submit-button:hover {
+    background-color: #1e7e34; /* Tono más oscuro de verde */
+}
+
+.submit-button:active {
+    transform: scale(0.99);
+}
+
+/* Línea divisoria en el formulario */
+.form-card hr {
+    border: 0;
+    height: 1px;
+    background-color: #ddd;
+    margin: 30px 0;
+}
+/* ============================================== */
+/* 6. ESTILOS PARA REPORTES Y TABLAS (REPORTES.HTML) */
+/* ============================================== */
+
+/* Controles de Filtro */
+.filter-controls {
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+.filter-controls h2 {
+    color: var(--text-color);
+    font-size: 1.3em;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+/* Distribución de los campos de filtro */
+.filter-group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.filter-group-grid input,
+.filter-group-grid select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.95em;
+    box-sizing: border-box;
+}
+
+/* Botón de Exportar (Destacado) */
+.export-button {
+    padding: 12px 20px;
+    background-color: var(--secondary-color); /* Azul corporativo */
+    color: white;
+    font-size: 1.1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.export-button:hover {
+    background-color: #0056b3;
+}
+
+/* Estilos de la Tabla de Datos */
+.data-table-section {
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    overflow-x: auto; /* Permite desplazamiento horizontal en móviles */
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 0.9em;
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.data-table thead th {
+    background-color: #f8f8f8;
+    color: var(--text-color);
+    font-weight: 700;
+    text-transform: uppercase;
+    border-top: 1px solid #ddd;
+}
+
+/* Resaltar filas según el estado (usando las clases status-red/green del CSS general) */
+.data-table tbody tr.status-red {
+    background-color: var(--color-light-red);
+}
+
+.data-table tbody tr:hover {
+    background-color: #f2faff; /* Resaltar fila al pasar el ratón */
+}
+
+/* Estilo para mensajes de alerta dentro de la sección de la tabla */
+.data-table-section .alert-message {
+    color: var(--color-red);
+    background-color: var(--color-light-red);
+    border: 1px solid var(--color-red);
+    padding: 10px;
+    border-radius: 6px;
+    margin-top: 20px;
+    font-weight: bold;
+}

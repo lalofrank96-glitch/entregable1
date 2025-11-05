@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard SPC - Cuevita</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="logo">🍺 Cuevita - Control de Calidad</div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Dashboard</a></li>
+      <li><a href="registro.html">Registro</a></li>
+      <li><a href="reportes.html">Reportes</a></li>
+      <li><a href="documentacion.html">Documentación</a></li>
+    </ul>
+  </nav>
+
+  <section class="spc-monitoring container">
+    <h1>Monitoreo del Proceso – Control de Alcohol</h1>
+
+    <div class="chart-container">
+      <canvas id="controlChart"></canvas>
+    </div>
+
+    <div class="spc-metrics">
+      <div class="metric-box">
+        <span class="metric-label">Media Global (X̄)</span>
+        <span id="mediaValor" class="metric-value">–</span>
+      </div>
+      <div class="metric-box">
+        <span class="metric-label">Desviación Estándar (σ)</span>
+        <span id="desvValor" class="metric-value">–</span>
+      </div>
+      <div class="metric-box" id="cpk-alert">
+        <span class="metric-label">% Conformidad</span>
+        <span id="conformidadValor" class="metric-value">–</span>
+        <p id="alertaCalidad" class="alert-message" style="display:none;">⚠️ Proceso fuera de especificación</p>
+      </div>
+    </div>
+
+    <button id="clearData" class="export-button">🗑️ Borrar Datos</button>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
